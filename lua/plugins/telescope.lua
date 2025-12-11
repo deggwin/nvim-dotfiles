@@ -11,15 +11,23 @@ return {
   {
     "nvim-telescope/telescope-ui-select.nvim",
     config = function()
+      local ok, err = pcall(function()
       require("telescope").setup({
         extensions = {
           ["ui-select"] = {
-        require("telescope.themes").get_dropdown {
-        }
+        require("telescope.themes").get_dropdown {}
       }
     }
-      })
-      require("telescope").load_extension("ui-select")
+  })
+    require("telescope").load_extension("ui-select")
+  end)
+
+    if not ok then
+        vim.notify(
+        "failed to setup telescope-ui-select: " .. err,
+        vim.log.levels.WARN
+      )
+      end
     end
   },
 }
