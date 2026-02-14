@@ -9,7 +9,7 @@ return {
     "williamboman/mason-lspconfig.nvim",
     config = function()
       require("mason-lspconfig").setup({
-        ensure_installed = { "clangd", "lua_ls", "tinymist" },
+        ensure_installed = { "clangd", "lua_ls", "tinymist", "glsl_analyzer"},
       })
     end
   },
@@ -27,6 +27,9 @@ return {
         capabilities = capabilities
       })
       lspconfig.tinymist.setup({
+        capabilities = capabilities
+      })
+      lspconfig.glsl_analyzer.setup({
         capabilities = capabilities
       })
 
